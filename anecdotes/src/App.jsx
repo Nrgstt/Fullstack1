@@ -27,6 +27,9 @@ const App = () => {
     setVotes(copy)
   }
 
+  const mostVotes = Math.max(...votes)
+  const mostVotedIndex = votes.indexOf(mostVotes)
+
   return (
     <div>
       <h1>Anecdote of the day</h1>
@@ -42,6 +45,12 @@ const App = () => {
       <button onClick={nextAnecdote}>
         Next anecdote
       </button>
+
+      <h1>Anecdote with most votes</h1>
+
+      <p>{anecdotes[mostVotedIndex]}</p>
+
+      <p>Has {mostVotes} votes</p>
     </div>
   )
 }
