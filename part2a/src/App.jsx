@@ -26,11 +26,11 @@ const Content = (props) => {
 }
 
 const Total = (props) => {
-  return (
-    <p>
-      Number of exercises {props.parts.reduce((sum, part) => sum + part.exercises, 0)}
-    </p>
-  )
+  const total = props.parts.reduce((sum, part) => {
+    return sum + part.exercises
+  }, 0)
+
+  return <p>Number of exercises {total}</p>
 }
 
 const Course = (props) => {
